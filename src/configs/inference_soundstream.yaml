@@ -1,0 +1,19 @@
+defaults:
+  - model: soundstream
+  - metrics: soundstream
+  - datasets: audio_folder
+  - dataloader: soundstream_test
+  - transforms: soundstream
+  - writer: cometml
+  - _self_
+
+dataset_root: ${oc.env:DATASET_ROOT,/kaggle/input/librispeech-clean}
+
+inferencer:
+  device_tensors: ["audio"]
+  device: auto
+  save_path: "soundstream_test_clean"
+  seed: 1
+  sample_rate: 16000
+  audio_log_count: 10
+  from_pretrained: "saved/soundstream-16k-6kbps/model_best.pth"

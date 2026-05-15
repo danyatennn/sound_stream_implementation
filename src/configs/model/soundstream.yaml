@@ -1,0 +1,6 @@
+_target_: src.model.SoundStream
+channels: 32
+strides: [2, 4, 5, 5]
+embedding_dim: 128
+num_quantizers: 8
+codebook_size: 1024

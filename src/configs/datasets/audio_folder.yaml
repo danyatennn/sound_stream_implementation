@@ -1,0 +1,4 @@
+test:
+  _target_: src.datasets.AudioFolderDataset
+  root: ${dataset_root}
+  sample_rate: 16000

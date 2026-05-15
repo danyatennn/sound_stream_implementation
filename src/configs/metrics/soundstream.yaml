@@ -1,0 +1,18 @@
+train:
+  - _target_: src.metrics.CodebookPerplexity
+    name: codebook_perplexity
+  - _target_: src.metrics.NISQAMetric
+    name: NISQA
+    sample_rate: 16000
+    model_path: ${oc.env:NISQA_MODEL_PATH,null}
+    every_n_calls: 40
+inference:
+  - _target_: src.metrics.STOIMetric
+    name: STOI
+    sample_rate: 16000
+  - _target_: src.metrics.CodebookPerplexity
+    name: codebook_perplexity
+  - _target_: src.metrics.NISQAMetric
+    name: NISQA
+    sample_rate: 16000
+    model_path: ${oc.env:NISQA_MODEL_PATH,null}

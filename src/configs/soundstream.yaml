@@ -1,0 +1,63 @@
+defaults:
+  - model: soundstream
+  - discriminator: soundstream
+  - writer: cometml
+  - metrics: soundstream
+  - datasets: librispeech
+  - dataloader: soundstream
+  - transforms: soundstream
+  - _self_
+
+librispeech_root: ${oc.env:LIBRISPEECH_ROOT,/kaggle/input/librispeech}
+use_kagglehub: false
+kagglehub_dataset: "a24998667/librispeech"
+kagglehub_partitions: ["train-clean-100", "test-clean"]
+
+loss_function:
+  _target_: src.loss.SoundStreamLoss
+  sample_rate: 16000
+  lambda_adv: 1.0
+  lambda_feat: 100.0
+  lambda_rec: 1.0
+  lambda_commit: 1.0
+
+gen_optimizer:
+  _target_: torch.optim.Adam
+  lr: 1.0e-4
+  betas: [0.5, 0.9]
+
+disc_optimizer:
+  _target_: torch.optim.Adam
+  lr: 1.0e-4
+  betas: [0.5, 0.9]
+
+gen_scheduler:
+  _target_: torch.optim.lr_scheduler.LambdaLR
+  lr_lambda:
+    _target_: src.utils.lr_utils.constant_lr
+    _partial_: true
+
+disc_scheduler:
+  _target_: torch.optim.lr_scheduler.LambdaLR
+  lr_lambda:
+    _target_: src.utils.lr_utils.constant_lr
+    _partial_: true
+
+trainer:
+  log_step: 50
+  audio_log_step: 500
+  val_log_step: 100
+  val_nisqa_step: 500
+  sample_rate: 16000
+  n_epochs: 3
+  epoch_len: 10000
+  device_tensors: ["audio"]
+  resume_from: null
+  device: auto
+  override: true
+  monitor: "max val_STOI"
+  save_period: 1
+  save_dir: "saved"
+  seed: 1
+  max_grad_norm: null
+  skip_oom: true

@@ -1,0 +1,6 @@
+test:
+  _target_: src.datasets.LibriSpeechDataset
+  root: ${dataset_root}
+  partition: "test-clean"
+  sample_rate: 16000
+  random_crop: false

@@ -1,0 +1,14 @@
+_target_: src.logger.CometMLWriter
+project_name: "soundstream"
+workspace: null
+run_name: "soundstream-16k-6kbps"
+mode: "online"
+loss_names:
+  - loss
+  - loss_gen_adv
+  - loss_gen_feat
+  - loss_gen_rec
+  - loss_commit
+  - loss_disc
+log_checkpoints: false
+id_length: 32
